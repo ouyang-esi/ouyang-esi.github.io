@@ -75,11 +75,6 @@ content:
   - name: publicationNote
     label: Publication list note
     type: text
-  - name: researchDetailsHtml
-    label: Detailed research descriptions
-    type: rich-text
-    options:
-      format: html
   - name: featuredLabel
     label: Featured research label
     type: string
