@@ -53,3 +53,6 @@ h2,h3{color:var(--ink)}.eyebrow{color:var(--scarlet)}
 .hero-art{filter:grayscale(1)}
 @media(max-width:850px){.hero-grid{min-height:unset;gap:28px}nav{top:76px;background:#fff}}
 @media(max-width:540px){.hero-grid{gap:22px}.brand b{font-size:19px}}
+
+/* Hide the decorative globe and its embedded slogan; retain the field photo player. */
+.hero-art { display: none !important; }
