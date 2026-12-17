@@ -1,0 +1,25 @@
+{
+  "entries": [
+    {
+      "label": "CODE",
+      "title": "GitHub organization",
+      "description": "Explore the Ouyang Lab’s public repositories.",
+      "link": "https://github.com/ouyang-esi",
+      "linkText": "ouyang-esi"
+    },
+    {
+      "label": "DATA",
+      "title": "Research datasets",
+      "description": "Explore environmental datasets through the research publications and their accompanying data availability statements.",
+      "link": "",
+      "linkText": ""
+    },
+    {
+      "label": "WORKFLOWS",
+      "title": "Models & methods",
+      "description": "Public tools and workflows for environmental observation, modeling and analysis.",
+      "link": "",
+      "linkText": ""
+    }
+  ]
+}

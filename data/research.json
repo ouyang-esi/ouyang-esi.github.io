@@ -1,0 +1,58 @@
+{
+  "entries": [
+    {
+      "label": "01 / ATMOSPHERE",
+      "title": "Atmospheric hydrogen",
+      "description": "Constraining hydrogen sources, sinks and their climate implications, including the potential consequences of a changing energy system.",
+      "image": "",
+      "imageAlt": "",
+      "linkText": "Global hydrogen budget",
+      "link": "https://doi.org/10.1038/s41586-025-09806-1"
+    },
+    {
+      "label": "02 / BIOGEOCHEMISTRY",
+      "title": "Wetland & rice methane",
+      "description": "Combining flux observations, satellite imagery and machine learning to quantify methane from natural and agricultural wetlands across scales.",
+      "image": "",
+      "imageAlt": "",
+      "linkText": "Rice methane research",
+      "link": "https://doi.org/10.1016/j.rse.2022.113335"
+    },
+    {
+      "label": "03 / HUMAN ENVIRONMENTS",
+      "title": "Emissions & air quality",
+      "description": "Measuring and modeling greenhouse gases and air pollutants across residential energy systems, waste facilities, and other human-modified environments.",
+      "image": "",
+      "imageAlt": "",
+      "linkText": "Residential gas emissions",
+      "link": "https://doi.org/10.1021/acs.est.1c04707"
+    },
+    {
+      "label": "04 / LAND–ATMOSPHERE",
+      "title": "Urbanization & climate",
+      "description": "Exploring how land conversion, urban form and changing climate interact through surface energy, water and carbon cycles.",
+      "image": "",
+      "imageAlt": "",
+      "linkText": "Urban albedo research",
+      "link": "https://doi.org/10.1038/s41467-022-31558-z"
+    },
+    {
+      "label": "05 / SUSTAINABILITY",
+      "title": "Nature-based solutions",
+      "description": "Assessing environmental interventions that can reduce climate impacts and strengthen resilience to environmental extremes.",
+      "image": "",
+      "imageAlt": "",
+      "linkText": "",
+      "link": ""
+    },
+    {
+      "label": "06 / COMPUTATION",
+      "title": "Environmental intelligence",
+      "description": "Combining artificial intelligence, Earth observations and process knowledge to advance environmental prediction and scientific discovery.",
+      "image": "",
+      "imageAlt": "",
+      "linkText": "",
+      "link": ""
+    }
+  ]
+}
