@@ -133,7 +133,18 @@ setupCarousel();
 for(const r of lab.research){const card=el('article','card');if(r.image){const img=photo(r.image,r.imageAlt,'card-image');img.addEventListener('error',()=>img.remove(),{once:true});card.append(img);}card.append(el('span','num',r.label),el('h3','',r.title),el('p','',r.description));if(r.link)card.append(link(r.link,r.linkText||'Learn more'));byId('research-cards').append(card);}
 const groups = new Map();
 for(const person of lab.people){const group=person.group||'Lab members';if(!groups.has(group))groups.set(group,[]);groups.get(group).push(person);}
-for(const [group,members] of groups){const section=el('div','team-group');const pi=group==='Principal investigator';if(!pi)section.append(el('h3','',group));const grid=el('div',pi?'':'team-grid');for(const p of members){const card=el('article','team-card'+(pi?' pi':''));const initials=(p.name||'Lab member').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('');const avatar=el('div','avatar',initials);avatar.setAttribute('aria-hidden','true');card.append(avatar);if(p.image){const img=photo(p.image,p.name,'avatar');img.addEventListener('load',()=>avatar.replaceWith(img),{once:true});img.addEventListener('error',()=>img.remove(),{once:true});}const body=el('div','bio');body.append(el('h3','',p.name),el('p','role',p.role),el('p','',p.bio));if(p.link)body.append(link(p.link,p.linkText||'Profile'));if(Array.isArray(p.links)){const links=el('div','profile-links');for(const l of p.links.filter(Boolean))links.append(link(l.url,l.text));body.append(links);}if(p.email){const a=el('a','profile-email',p.email);a.href='mailto:'+p.email;body.append(a);}card.append(body);grid.append(card);}section.append(grid);byId('people-list').append(section);}
+for(const [group,members] of groups){const section=el('div','team-group');const pi=group==='Principal investigator';if(!pi)section.append(el('h3','',group));const grid=el('div',pi?'':'team-grid');for(const p of members){const card=el('article','team-card'+(pi?' pi':''));const initials=(p.name||'Lab member').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('');const avatar=el('div','avatar',initials);avatar.setAttribute('aria-hidden','true');card.append(avatar);if(p.image){
+  const img=el('img','avatar');
+  img.alt=p.name||'Lab member';
+  // Eager-load the portrait while the initials remain visible.
+  img.loading='eager';
+  img.decoding='async';
+  img.hidden=true;
+  img.addEventListener('load',()=>{img.hidden=false;avatar.replaceWith(img);},{once:true});
+  img.addEventListener('error',()=>img.remove(),{once:true});
+  card.append(img);
+  img.src=p.image;
+}const body=el('div','bio');body.append(el('h3','',p.name),el('p','role',p.role),el('p','',p.bio));if(p.link)body.append(link(p.link,p.linkText||'Profile'));if(Array.isArray(p.links)){const links=el('div','profile-links');for(const l of p.links.filter(Boolean))links.append(link(l.url,l.text));body.append(links);}if(p.email){const a=el('a','profile-email',p.email);a.href='mailto:'+p.email;body.append(a);}card.append(body);grid.append(card);}section.append(grid);byId('people-list').append(section);}
 for(const n of lab.news){const a=el('article');a.append(el('span','',n.date),el('h3','',n.title),el('p','',n.description));if(n.link)a.append(link(n.link,n.linkText||'Read more'));byId('news-cards').append(a);}
 if(lab.email){const a=el('a','',lab.email);a.href='mailto:'+lab.email;byId('email').append(a);byId('email').hidden=false;}
 
