@@ -226,6 +226,28 @@ content:
     - name: url
       label: DOI or paper URL
       type: string
+- name: publication_exclusions
+  label: ORCID publication exclusions
+  type: file
+  path: data/publication_exclusions.json
+  operations:
+    delete: false
+  fields:
+  - name: entries
+    label: Excluded publications
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{identifier}'
+    fields:
+    - name: identifier
+      label: DOI or exact paper title
+      type: string
+      required: true
+    - name: reason
+      label: Reason (optional)
+      type: string
 - name: gallery
   label: Field photos & slideshow
   type: file
