@@ -84,6 +84,12 @@ content:
   - name: featuredDescription
     label: Featured research description
     type: text
+  - name: featuredImage
+    label: Featured research image
+    type: image
+  - name: featuredImageAlt
+    label: Featured image description
+    type: string
   - name: featuredLink
     label: Featured paper URL
     type: string
