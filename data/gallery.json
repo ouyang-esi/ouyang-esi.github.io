@@ -1,19 +1,20 @@
 {
   "entries": [
     {
-      "image": "/assets/images/20221105_-_bakersfield_campaign_-_c_philippe_roberge_jackson_lab_2022-4_0.jpg",
-      "alt": "Bakersfield field campaign photograph",
-      "caption": "Bakersfield campaign · 2022 | Photo: Philippe Roberge / Jackson Lab (per original filename)"
+      "caption": "Ouyang-Lab Group Photo2026",
+      "image": "/assets/images/20261027-Zutao-Yang-MB--7812.webp"
     },
     {
-      "image": "/assets/images/20221105_-_bakersfield_campaign_-_c_philippe_roberge_jackson_lab_2022-10_0.jpg",
-      "alt": "Bakersfield field campaign photograph",
-      "caption": "Bakersfield campaign · 2022 | Photo: Philippe Roberge / Jackson Lab (per original filename)"
+      "caption": "Hawaii Leak Survey",
+      "image": "/assets/images/PXL_20260114_101011096.jpg"
     },
     {
-      "image": "/assets/images/20221105_-_bakersfield_campaign_-_c_philippe_roberge_jackson_lab_2022-11_0.jpg",
-      "alt": "Bakersfield field campaign photograph",
-      "caption": "Bakersfield campaign · 2022 | Photo: Philippe Roberge / Jackson Lab (per original filename)"
+      "caption": "Landfill EC",
+      "image": "/assets/images/PXL_20260714_202842587.jpg"
+    },
+    {
+      "caption": "H2 from Legumes",
+      "image": "/assets/images/PXL_20260203_215557492.jpg"
     }
   ]
 }
