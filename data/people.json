@@ -33,8 +33,13 @@
       "group": "Current People",
       "bio": "Ying is a PhD student in Physical Geography. Her research focuses on enhancing the understanding of biogeochemical processes in rice paddies by integrating machine learning, remote sensing, and ecosystem models. ",
       "image": "/assets/images/image_62e0538.jpg",
-      "email": "yzs0126@auburn.edu",
-      "links": []
+      "email": "sun.4484@osu.edu",
+      "links": [
+        {
+          "text": "Google Scholar",
+          "url": "https://scholar.google.com/citations?user=R1mYEcUAAAAJ&hl"
+        }
+      ]
     },
     {
       "name": "Xintong Zou",
@@ -49,8 +54,14 @@
       "name": "Lingsang Sheng",
       "role": "PhD student",
       "group": "Current People",
+      "image": "/assets/images/image_bbb40e3a.jpg",
       "email": "sheng.337@osu.edu",
-      "links": []
+      "links": [
+        {
+          "text": "Google Scholar",
+          "url": "https://scholar.google.com/citations?user=tD-DVrwAAAAJ&hl=zh-CN"
+        }
+      ]
     },
     {
       "name": "Leonardo Chen",
