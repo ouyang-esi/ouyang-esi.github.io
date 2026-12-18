@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: "23 14 * * 1"
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: 'Replace the publication list using only current ORCID journal articles'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,21 +39,46 @@ jobs:
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Fetch and append new publications
+      - name: Fetch publications (append or rebuild)
         if: steps.pending.outputs.skip == 'false'
         env:
           ORCID_CLIENT_ID: ${{ secrets.ORCID_CLIENT_ID }}
           ORCID_CLIENT_SECRET: ${{ secrets.ORCID_CLIENT_SECRET }}
           CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
-        run: python3 scripts/sync_publications.py
+          REBUILD: ${{ inputs.rebuild }}
+        run: |
+          # Rebuild only in this temporary Actions checkout. The public site
+          # keeps its current list until the proposed pull request is merged.
+          if [[ "$REBUILD" == "true" ]]; then
+            cp data/publications.json "$RUNNER_TEMP/publications-before.json"
+            printf '{"entries": []}\n' > data/publications.json
+          fi
+          python3 scripts/sync_publications.py
+          if [[ "$REBUILD" == "true" ]]; then
+            python3 - <<'PYTHON'
+          import json
+          import os
+          from pathlib import Path
+
+          before = json.loads((Path(os.environ["RUNNER_TEMP"]) / "publications-before.json").read_text())["entries"]
+          after = json.loads(Path("data/publications.json").read_text())["entries"]
+          if not after:
+              raise SystemExit("Rebuild returned no publications. No pull request will be opened.")
+          if any(not all(row.get(field) for field in ("title", "year", "url")) for row in after):
+              raise SystemExit("Rebuild returned invalid publication records.")
+          print(f"Rebuild: {len(before)} existing records -> {len(after)} ORCID journal articles.")
+          print("Review the replacement list and any missing papers before merging.")
+          PYTHON
+          fi
       - name: Open a pull request for review
         if: steps.pending.outputs.skip == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          REBUILD: ${{ inputs.rebuild }}
         run: |
           if git diff --quiet -- data/publications.json; then
-            echo "No new publications."
+            echo "Publication list is unchanged."
             exit 0
           fi
           BRANCH="automation/orcid-publications-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
@@ -55,8 +86,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
           git add -- data/publications.json
-          git commit -m "Add new public ORCID journal articles"
+          if [[ "$REBUILD" == "true" ]]; then
+            MESSAGE="Rebuild publication list from ORCID"
+            TITLE="Review complete ORCID publication list"
+            BODY="This manual rebuild replaces the current publication list with public ORCID journal articles that have DOI and Crossref metadata. Review the full diff for missing publications or manual edits before merging. Future scheduled runs will append new papers without replacing edited records."
+          else
+            MESSAGE="Add new public ORCID journal articles"
+            TITLE="Review new ORCID publications"
+            BODY="This check proposes new ORCID journal articles with Crossref metadata. Existing records have not been replaced or deleted. Review the proposed additions before merging; after merging, continue editing Publications in Pages CMS as usual."
+          fi
+          git commit -m "$MESSAGE"
           git push origin "$BRANCH"
           gh pr create --repo "$GITHUB_REPOSITORY" --base "$BASE_BRANCH" --head "$BRANCH" \
-            --title "Review new ORCID publications" \
-            --body "This scheduled check proposes new ORCID journal articles with Crossref metadata. Existing records have not been replaced or deleted. Review the proposed additions before merging; after merging, continue editing Publications in Pages CMS as usual."
+            --title "$TITLE" \
+            --body "$BODY"
