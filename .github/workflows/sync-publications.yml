@@ -1,1 +1,62 @@
+name: Update publications from ORCID
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
 
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: orcid-publication-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Check for an existing publication review
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          COUNT=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("automation/orcid-publications-"))] | length')
+          if [ "$COUNT" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "An ORCID publication review is already open. Review or close it before the next sync."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Fetch and append new publications
+        if: steps.pending.outputs.skip == 'false'
+        env:
+          ORCID_CLIENT_ID: ${{ secrets.ORCID_CLIENT_ID }}
+          ORCID_CLIENT_SECRET: ${{ secrets.ORCID_CLIENT_SECRET }}
+          CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
+        run: python3 scripts/sync_publications.py
+      - name: Open a pull request for review
+        if: steps.pending.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- data/publications.json; then
+            echo "No new publications."
+            exit 0
+          fi
+          BRANCH="automation/orcid-publications-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -- data/publications.json
+          git commit -m "Add new public ORCID journal articles"
+          git push origin "$BRANCH"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base "$BASE_BRANCH" --head "$BRANCH" \
+            --title "Review new ORCID publications" \
+            --body "This scheduled check proposes new ORCID journal articles with Crossref metadata. Existing records have not been replaced or deleted. Review the proposed additions before merging; after merging, continue editing Publications in Pages CMS as usual."
