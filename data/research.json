@@ -6,8 +6,8 @@
       "description": "Constraining hydrogen sources, sinks and their climate implications, including the potential consequences of a changing energy system.",
       "image": "",
       "imageAlt": "",
-      "linkText": "Global hydrogen budget",
-      "link": "https://doi.org/10.1038/s41586-025-09806-1"
+      "link": "https://doi.org/10.1038/s41586-025-09806-1",
+      "linkText": "Global hydrogen budget"
     },
     {
       "label": "02 / BIOGEOCHEMISTRY",
@@ -15,17 +15,17 @@
       "description": "Combining flux observations, satellite imagery and machine learning to quantify methane from natural and agricultural wetlands across scales.",
       "image": "",
       "imageAlt": "",
-      "linkText": "Rice methane research",
-      "link": "https://doi.org/10.1016/j.rse.2022.113335"
+      "link": "https://doi.org/10.1016/j.rse.2022.113335",
+      "linkText": "Rice methane research"
     },
     {
       "label": "03 / HUMAN ENVIRONMENTS",
       "title": "Emissions & air quality",
-      "description": "Measuring and modeling greenhouse gases and air pollutants across residential energy systems, waste facilities, and other human-modified environments.",
+      "description": "Measuring and modeling emissions and exposures of air pollutants across residential energy systems, waste facilities, and other human-modified environments.",
       "image": "",
       "imageAlt": "",
-      "linkText": "Residential gas emissions",
-      "link": "https://doi.org/10.1021/acs.est.1c04707"
+      "link": "https://doi.org/10.1021/acs.est.1c04707",
+      "linkText": "Residential gas emissions"
     },
     {
       "label": "04 / LAND–ATMOSPHERE",
@@ -33,8 +33,8 @@
       "description": "Exploring how land conversion, urban form and changing climate interact through surface energy, water and carbon cycles.",
       "image": "",
       "imageAlt": "",
-      "linkText": "Urban albedo research",
-      "link": "https://doi.org/10.1038/s41467-022-31558-z"
+      "link": "https://doi.org/10.1038/s41467-022-31558-z",
+      "linkText": "Urban albedo research"
     },
     {
       "label": "05 / SUSTAINABILITY",
@@ -42,8 +42,8 @@
       "description": "Assessing environmental interventions that can reduce climate impacts and strengthen resilience to environmental extremes.",
       "image": "",
       "imageAlt": "",
-      "linkText": "",
-      "link": ""
+      "link": "",
+      "linkText": ""
     },
     {
       "label": "06 / COMPUTATION",
@@ -51,8 +51,8 @@
       "description": "Combining artificial intelligence, Earth observations and process knowledge to advance environmental prediction and scientific discovery.",
       "image": "",
       "imageAlt": "",
-      "linkText": "",
-      "link": ""
+      "link": "",
+      "linkText": ""
     }
   ]
 }
